@@ -236,3 +236,5 @@ compile std_formattable_test.cpp ;
 
 run result_unsafe_error_access.cpp ;
 run result_unsafe_error_access2.cpp ;
+
+run result_emplace_error.cpp ;

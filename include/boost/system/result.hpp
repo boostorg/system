@@ -465,6 +465,14 @@ public:
         return v_.template emplace<0>( std::forward<A>(a)... );
     }
 
+    // emplace_error
+
+    template<class... A>
+    BOOST_CXX14_CONSTEXPR E& emplace_error( A&&... a )
+    {
+        return v_.template emplace<1>( std::forward<A>(a)... );
+    }
+
     // swap
 
     BOOST_CXX14_CONSTEXPR void swap( result& r )
@@ -727,6 +735,14 @@ public:
     BOOST_CXX14_CONSTEXPR void emplace()
     {
         v_.template emplace<0>();
+    }
+
+    // emplace_error
+
+    template<class... A>
+    BOOST_CXX14_CONSTEXPR E& emplace_error( A&&... a )
+    {
+        return v_.template emplace<1>( std::forward<A>(a)... );
     }
 
     // swap
@@ -1017,6 +1033,14 @@ public:
     BOOST_CXX14_CONSTEXPR U& emplace( A&& a )
     {
         return *v_.template emplace<0>( &static_cast<U&>( a ) );
+    }
+
+    // emplace_error
+
+    template<class... A>
+    BOOST_CXX14_CONSTEXPR E& emplace_error( A&&... a )
+    {
+        return v_.template emplace<1>( std::forward<A>(a)... );
     }
 
     // swap
