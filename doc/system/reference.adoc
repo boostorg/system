@@ -1902,6 +1902,21 @@ constexpr E error() &&;
 Effects: ::
   If `*this` holds an error, returns it. Otherwise, returns `E()`.
 
+#### Unchecked Error Access
+
+```
+constexpr E& unsafe_error() &;
+constexpr E const& unsafe_error() const &;
+constexpr E&& unsafe_error() &&;
+constexpr E const&& unsafe_error() const &&;
+```
+[none]
+* {blank}
++
+Requires: :: `*this` holds an error.
+Returns: ::
+  A reference to the held error.
+
 #### emplace
 
 ```
@@ -2199,6 +2214,21 @@ constexpr E error() &&;
 Effects: ::
   If `*this` holds an error, returns it. Otherwise, returns `E()`.
 
+#### Unchecked Error Access
+
+```
+constexpr E& unsafe_error() &;
+constexpr E const& unsafe_error() const &;
+constexpr E&& unsafe_error() &&;
+constexpr E const&& unsafe_error() const &&;
+```
+[none]
+* {blank}
++
+Requires: :: `*this` holds an error.
+Returns: ::
+  A reference to the held error.
+
 #### emplace
 
 ```
@@ -2492,6 +2522,21 @@ constexpr E error() &&;
 +
 Effects: ::
   If `*this` holds an error, returns it. Otherwise, returns `E()`.
+
+#### Unchecked Error Access
+
+```
+constexpr E& unsafe_error() &;
+constexpr E const& unsafe_error() const &;
+constexpr E&& unsafe_error() &&;
+constexpr E const&& unsafe_error() const &&;
+```
+[none]
+* {blank}
++
+Requires: :: `*this` holds an error.
+Returns: ::
+  A reference to the held error.
 
 #### emplace
 

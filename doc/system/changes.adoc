@@ -8,6 +8,10 @@ https://www.boost.org/LICENSE_1_0.txt
 # Revision History
 :idprefix:
 
+## Changes in Boost 1.94
+
+* Add `result<...>::unsafe_error`.
+
 ## Changes in Boost 1.93
 
 * Add `std::format` support for `error_code` and `error_condition`.
