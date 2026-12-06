@@ -246,21 +246,6 @@ public:
     }
 
     // checked value access
-#if defined( BOOST_NO_CXX11_REF_QUALIFIERS )
-
-    BOOST_CXX14_CONSTEXPR T value( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) const
-    {
-        if( has_value() )
-        {
-            return variant2::unsafe_get<0>( v_ );
-        }
-        else
-        {
-            throw_exception_from_error( variant2::unsafe_get<1>( v_ ), loc );
-        }
-    }
-
-#else
 
     BOOST_CXX14_CONSTEXPR T& value( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) &
     {
@@ -315,8 +300,6 @@ public:
         return std::move( value( loc ) );
     }
 
-#endif
-
     // checked value access
 
     BOOST_CXX14_CONSTEXPR T* operator->()
@@ -328,20 +311,6 @@ public:
     {
         return &value();
     }
-
-#if defined( BOOST_NO_CXX11_REF_QUALIFIERS )
-
-    BOOST_CXX14_CONSTEXPR T& operator*()
-    {
-        return value();
-    }
-
-    BOOST_CXX14_CONSTEXPR T const& operator*() const
-    {
-        return value();
-    }
-
-#else
 
     BOOST_CXX14_CONSTEXPR T& operator*() &
     {
@@ -382,25 +351,7 @@ public:
         return std::move( value() );
     }
 
-#endif
-
     // unchecked value access
-
-#if defined( BOOST_NO_CXX11_REF_QUALIFIERS )
-
-    BOOST_CXX14_CONSTEXPR T& unsafe_value()
-    {
-        BOOST_ASSERT( has_value() );
-        return *variant2::get_if<0>( &v_ );
-    }
-
-    BOOST_CXX14_CONSTEXPR T const& unsafe_value() const
-    {
-        BOOST_ASSERT( has_value() );
-        return *variant2::get_if<0>( &v_ );
-    }
-
-#else
 
     BOOST_CXX14_CONSTEXPR T& unsafe_value() &
     {
@@ -445,8 +396,6 @@ public:
         BOOST_ASSERT( has_value() );
         return std::move( *variant2::get_if<0>( &v_ ) );
     }
-
-#endif
 
     // error access
 
