@@ -462,6 +462,52 @@ public:
         return has_error()? std::move( variant2::unsafe_get<1>( v_ ) ): E();
     }
 
+    // unchecked error access
+
+    BOOST_CXX14_CONSTEXPR E& unsafe_error() &
+    {
+        BOOST_ASSERT( has_error() );
+        return *variant2::get_if<1>( &v_ );
+    }
+
+    BOOST_CXX14_CONSTEXPR E const& unsafe_error() const &
+    {
+        BOOST_ASSERT( has_error() );
+        return *variant2::get_if<1>( &v_ );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<std::is_move_constructible<G>::value, E>::type
+        unsafe_error() &&
+    {
+        BOOST_ASSERT( has_error() );
+        return std::move( *variant2::get_if<1>( &v_ ) );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<!std::is_move_constructible<G>::value, E&&>::type
+        unsafe_error() &&
+    {
+        BOOST_ASSERT( has_error() );
+        return std::move( *variant2::get_if<1>( &v_ ) );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<std::is_move_constructible<G>::value, E>::type
+        unsafe_error() const && = delete;
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<!std::is_move_constructible<G>::value, E const&&>::type
+        unsafe_error() const &&
+    {
+        BOOST_ASSERT( has_error() );
+        return std::move( *variant2::get_if<1>( &v_ ) );
+    }
+
     // emplace
 
     template<class... A>
@@ -679,6 +725,52 @@ public:
         noexcept( std::is_nothrow_default_constructible<E>::value && std::is_nothrow_move_constructible<E>::value )
     {
         return has_error()? std::move( variant2::unsafe_get<1>( v_ ) ): E();
+    }
+
+    // unchecked error access
+
+    BOOST_CXX14_CONSTEXPR E& unsafe_error() &
+    {
+        BOOST_ASSERT( has_error() );
+        return *variant2::get_if<1>( &v_ );
+    }
+
+    BOOST_CXX14_CONSTEXPR E const& unsafe_error() const &
+    {
+        BOOST_ASSERT( has_error() );
+        return *variant2::get_if<1>( &v_ );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<std::is_move_constructible<G>::value, E>::type
+        unsafe_error() &&
+    {
+        BOOST_ASSERT( has_error() );
+        return std::move( *variant2::get_if<1>( &v_ ) );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<!std::is_move_constructible<G>::value, E&&>::type
+        unsafe_error() &&
+    {
+        BOOST_ASSERT( has_error() );
+        return std::move( *variant2::get_if<1>( &v_ ) );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<std::is_move_constructible<G>::value, E>::type
+        unsafe_error() const && = delete;
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<!std::is_move_constructible<G>::value, E const&&>::type
+        unsafe_error() const &&
+    {
+        BOOST_ASSERT( has_error() );
+        return std::move( *variant2::get_if<1>( &v_ ) );
     }
 
     // emplace
@@ -919,6 +1011,52 @@ public:
         noexcept( std::is_nothrow_default_constructible<E>::value && std::is_nothrow_move_constructible<E>::value )
     {
         return has_error()? std::move( variant2::unsafe_get<1>( v_ ) ): E();
+    }
+
+    // unchecked error access
+
+    BOOST_CXX14_CONSTEXPR E& unsafe_error() &
+    {
+        BOOST_ASSERT( has_error() );
+        return *variant2::get_if<1>( &v_ );
+    }
+
+    BOOST_CXX14_CONSTEXPR E const& unsafe_error() const &
+    {
+        BOOST_ASSERT( has_error() );
+        return *variant2::get_if<1>( &v_ );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<std::is_move_constructible<G>::value, E>::type
+        unsafe_error() &&
+    {
+        BOOST_ASSERT( has_error() );
+        return std::move( *variant2::get_if<1>( &v_ ) );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<!std::is_move_constructible<G>::value, E&&>::type
+        unsafe_error() &&
+    {
+        BOOST_ASSERT( has_error() );
+        return std::move( *variant2::get_if<1>( &v_ ) );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<std::is_move_constructible<G>::value, E>::type
+        unsafe_error() const && = delete;
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<!std::is_move_constructible<G>::value, E const&&>::type
+        unsafe_error() const &&
+    {
+        BOOST_ASSERT( has_error() );
+        return std::move( *variant2::get_if<1>( &v_ ) );
     }
 
     // emplace
