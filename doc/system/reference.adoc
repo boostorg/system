@@ -1690,10 +1690,22 @@ public:
     constexpr E error() const &;
     constexpr E error() &&;
 
+    // unchecked error access
+
+    constexpr E& unsafe_error() & ;
+    constexpr E const& unsafe_error() const& ;
+    constexpr E&& unsafe_error() && ;
+    constexpr E const&& unsafe_error() const&& ;
+
     // emplace
 
     template<class... A>
       constexpr T& emplace( A&&... a );
+
+    // emplace_error
+
+    template<class... A>
+      constexpr E& emplace_error( A&&... a );
 
     // swap
 
@@ -1931,6 +1943,20 @@ Ensures: ::
 Returns: ::
   A reference to the contained value.
 
+#### emplace_error
+
+```
+template<class... A>
+  constexpr E& emplace_error( A&&... a );
+```
+[none]
+* {blank}
++
+Ensures: ::
+  `*this` holds the error `E( std::forward<A>(a)... )`.
+Returns: ::
+  A reference to the contained error.
+
 #### swap
 
 ```
@@ -2045,9 +2071,21 @@ public:
     constexpr E error() const &;
     constexpr E error() &&;
 
+    // unchecked error access
+
+    constexpr E& unsafe_error() & ;
+    constexpr E const& unsafe_error() const& ;
+    constexpr E&& unsafe_error() && ;
+    constexpr E const&& unsafe_error() const&& ;
+
     // emplace
 
     constexpr void emplace();
+
+    // emplace_error
+
+    template<class... A>
+      constexpr E& emplace_error( A&&... a );
 
     // swap
 
@@ -2240,6 +2278,20 @@ constexpr void emplace();
 Ensures: ::
   `*this` holds an unspecified value.
 
+#### emplace_error
+
+```
+template<class... A>
+  constexpr E& emplace_error( A&&... a );
+```
+[none]
+* {blank}
++
+Ensures: ::
+  `*this` holds the error `E( std::forward<A>(a)... )`.
+Returns: ::
+  A reference to the contained error.
+
 #### swap
 
 ```
@@ -2354,10 +2406,22 @@ public:
     constexpr E error() const &;
     constexpr E error() &&;
 
+    // unchecked error access
+
+    constexpr E& unsafe_error() & ;
+    constexpr E const& unsafe_error() const& ;
+    constexpr E&& unsafe_error() && ;
+    constexpr E const&& unsafe_error() const&& ;
+
     // emplace
 
     template<class A>
       constexpr U& emplace( A&& a ) noexcept;
+
+    // emplace_error
+
+    template<class... A>
+      constexpr E& emplace_error( A&&... a );
 
     // swap
 
@@ -2553,6 +2617,20 @@ Returns: ::
   The contained reference.
 Remarks: ::
   This function is only enabled when `A` is `B&` and `std::is_convertible<B*, U*>::value` is `true`.
+
+#### emplace_error
+
+```
+template<class... A>
+  constexpr E& emplace_error( A&&... a );
+```
+[none]
+* {blank}
++
+Ensures: ::
+  `*this` holds the error `E( std::forward<A>(a)... )`.
+Returns: ::
+  A reference to the contained error.
 
 #### swap
 

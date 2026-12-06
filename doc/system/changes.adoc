@@ -11,6 +11,7 @@ https://www.boost.org/LICENSE_1_0.txt
 ## Changes in Boost 1.94
 
 * Add `result<...>::unsafe_error`.
+* Add `result<...>::emplace_error`.
 
 ## Changes in Boost 1.93
 
