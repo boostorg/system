@@ -185,9 +185,6 @@ jobs:
             install: clang-22 libc++-22-dev libc++abi-22-dev
           - toolset: clang
             cxxstd: "11,14,17,20,2b"
-            os: macos-14
-          - toolset: clang
-            cxxstd: "11,14,17,20,2b"
             os: macos-15
           - toolset: clang
             cxxstd: "11,14,17,20,23,2c"
@@ -207,7 +204,7 @@ jobs:
           apt-get update
           apt-get -y install sudo python3 git g++ curl xz-utils
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -263,7 +260,7 @@ jobs:
           - toolset: clang-win
             cxxstd: "14,17,20,latest"
             addrmd: 32,64
-            os: windows-latest
+            os: windows-2022
           - toolset: gcc
             cxxstd: "11,14,17,2a"
             addrmd: 64
@@ -272,7 +269,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
@@ -313,7 +310,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -358,7 +355,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -413,7 +410,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -466,7 +463,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Install packages
         if: matrix.install
@@ -516,7 +513,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
@@ -564,7 +561,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
@@ -630,7 +627,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
@@ -693,7 +690,7 @@ jobs:
     runs-on: ${{matrix.os}}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
 
       - name: Setup Boost
         shell: cmd
