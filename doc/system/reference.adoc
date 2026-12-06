@@ -1472,8 +1472,7 @@ Returns: :: A null-terminated character string incorporating the arguments suppl
 
 ## <boost/system/result.hpp>
 
-This header defines the class template `result<T, E>`. Unlike the rest of the library,
-it requires {cpp}11.
+This header defines the class template `result<T, E>`.
 
 ### Synopsis
 
@@ -1483,20 +1482,20 @@ namespace system {
 
 // throw_exception_from_error
 
-BOOST_NORETURN inline void throw_exception_from_error( error_code const & e,
-  boost::source_location const & loc );
+BOOST_NORETURN inline void throw_exception_from_error( error_code const& e,
+  boost::source_location const& loc );
 
-BOOST_NORETURN inline void throw_exception_from_error( std::error_code const & e,
-  boost::source_location const & loc );
+BOOST_NORETURN inline void throw_exception_from_error( std::error_code const& e,
+  boost::source_location const& loc );
 
-BOOST_NORETURN inline void throw_exception_from_error( errc::errc_t const & e,
-  boost::source_location const & loc );
+BOOST_NORETURN inline void throw_exception_from_error( errc::errc_t const& e,
+  boost::source_location const& loc );
 
-BOOST_NORETURN inline void throw_exception_from_error( std::errc const & e,
-  boost::source_location const & loc );
+BOOST_NORETURN inline void throw_exception_from_error( std::errc const& e,
+  boost::source_location const& loc );
 
-BOOST_NORETURN inline void throw_exception_from_error( std::exception_ptr & e,
-  boost::source_location const & loc );
+BOOST_NORETURN inline void throw_exception_from_error( std::exception_ptr const& e,
+  boost::source_location const& loc );
 
 // in_place_*
 
@@ -1560,8 +1559,8 @@ If `result<T, E>` is used with other error types, the user is expected to provid
 an appropriate overload of `throw_exception_from_error` in the namespace of `E`.
 
 ```
-BOOST_NORETURN inline void throw_exception_from_error( error_code const & e,
-  boost::source_location const & loc );
+BOOST_NORETURN inline void throw_exception_from_error( error_code const& e,
+  boost::source_location const& loc );
 ```
 [none]
 * {blank}
@@ -1570,8 +1569,8 @@ Effects: ::
   `boost::throw_with_location( system_error( e ), loc )`.
 
 ```
-BOOST_NORETURN inline void throw_exception_from_error( std::error_code const & e,
-  boost::source_location const & loc );
+BOOST_NORETURN inline void throw_exception_from_error( std::error_code const& e,
+  boost::source_location const& loc );
 ```
 [none]
 * {blank}
@@ -1580,8 +1579,8 @@ Effects: ::
   `boost::throw_with_location( std::system_error( e ), loc )`.
 
 ```
-BOOST_NORETURN inline void throw_exception_from_error( errc::errc_t const & e,
-  boost::source_location const & loc );
+BOOST_NORETURN inline void throw_exception_from_error( errc::errc_t const& e,
+  boost::source_location const& loc );
 ```
 [none]
 * {blank}
@@ -1590,8 +1589,8 @@ Effects: ::
   `boost::throw_with_location( system_error( make_error_code( e ) ), loc )`.
 
 ```
-BOOST_NORETURN inline void throw_exception_from_error( std::errc const & e,
-  boost::source_location const & loc );
+BOOST_NORETURN inline void throw_exception_from_error( std::errc const& e,
+  boost::source_location const& loc );
 ```
 [none]
 * {blank}
@@ -1600,8 +1599,8 @@ Effects: ::
   `boost::throw_with_location( std::system_error( make_error_code( e ) ), loc )`.
 
 ```
-BOOST_NORETURN inline void throw_exception_from_error( std::exception_ptr & e,
-  boost::source_location const & loc );
+BOOST_NORETURN inline void throw_exception_from_error( std::exception_ptr const& e,
+  boost::source_location const& loc );
 ```
 [none]
 * {blank}
@@ -1658,17 +1657,17 @@ public:
 
     // checked value access
 
-    constexpr T& value( boost::source_location const & loc =
-      BOOST_CURRENT_LOCATION ) & ;
+    constexpr T& value( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) &;
 
-    constexpr T const& value( boost::source_location const & loc =
-      BOOST_CURRENT_LOCATION ) const& ;
+    constexpr T const& value( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) const&;
 
-    constexpr T&& value( boost::source_location const & loc =
-      BOOST_CURRENT_LOCATION ) && ;
+    constexpr T&& value( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) &&;
 
-    constexpr T const&& value( boost::source_location const & loc =
-      BOOST_CURRENT_LOCATION ) const&& ;
+    constexpr T const&& value( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) const&&;
 
     constexpr T* operator->();
     constexpr T const* operator->() const;
@@ -1680,10 +1679,10 @@ public:
 
     // unchecked value access
 
-    constexpr T& unsafe_value() & ;
-    constexpr T const& unsafe_value() const& ;
-    constexpr T&& unsafe_value() && ;
-    constexpr T const&& unsafe_value() const&& ;
+    constexpr T& unsafe_value() &;
+    constexpr T const& unsafe_value() const&;
+    constexpr T&& unsafe_value() &&;
+    constexpr T const&& unsafe_value() const&&;
 
     // error access
 
@@ -1692,10 +1691,10 @@ public:
 
     // unchecked error access
 
-    constexpr E& unsafe_error() & ;
-    constexpr E const& unsafe_error() const& ;
-    constexpr E&& unsafe_error() && ;
-    constexpr E const&& unsafe_error() const&& ;
+    constexpr E& unsafe_error() &;
+    constexpr E const& unsafe_error() const&;
+    constexpr E&& unsafe_error() &&;
+    constexpr E const&& unsafe_error() const&&;
 
     // emplace
 
@@ -1710,19 +1709,19 @@ public:
     // swap
 
     constexpr void swap( result& r );
-    friend constexpr void swap( result & r1, result & r2 );
+    friend constexpr void swap( result& r1, result& r2 );
 
     // equality
 
-    friend constexpr bool operator==( result const & r1, result const & r2 );
-    friend constexpr bool operator!=( result const & r1, result const & r2 );
+    friend constexpr bool operator==( result const& r1, result const& r2 );
+    friend constexpr bool operator!=( result const& r1, result const& r2 );
 };
 
 // stream insertion
 
 template<class Ch, class Tr, class T, class E>
   std::basic_ostream<Ch, Tr>&
-    operator<<( std::basic_ostream<Ch, Tr>& os, result<T, E> const & r );
+    operator<<( std::basic_ostream<Ch, Tr>& os, result<T, E> const& r );
 
 } // namespace system
 } // namespace boost
@@ -1838,16 +1837,16 @@ Returns: ::
 
 ```
 constexpr T& value(
-  boost::source_location const & loc = BOOST_CURRENT_LOCATION ) & ;
+  boost::source_location const& loc = BOOST_CURRENT_LOCATION ) &;
 
 constexpr T const& value(
-  boost::source_location const & loc = BOOST_CURRENT_LOCATION ) const& ;
+  boost::source_location const& loc = BOOST_CURRENT_LOCATION ) const&;
 
 constexpr T&& value(
-  boost::source_location const & loc = BOOST_CURRENT_LOCATION ) && ;
+  boost::source_location const& loc = BOOST_CURRENT_LOCATION ) &&;
 
 constexpr T const&& value(
-  boost::source_location const & loc = BOOST_CURRENT_LOCATION ) const&& ;
+  boost::source_location const& loc = BOOST_CURRENT_LOCATION ) const&&;
 ```
 [none]
 * {blank}
@@ -1969,7 +1968,7 @@ Effects: ::
   Exchanges the contents of `*this` and `r`.
 
 ```
-friend constexpr void swap( result & r1, result & r2 );
+friend constexpr void swap( result& r1, result& r2 );
 ```
 [none]
 * {blank}
@@ -1980,7 +1979,7 @@ Effects: ::
 #### Equality
 
 ```
-friend constexpr bool operator==( result const & r1, result const & r2 );
+friend constexpr bool operator==( result const& r1, result const& r2 );
 ```
 [none]
 * {blank}
@@ -1991,7 +1990,7 @@ Effects: ::
   - Otherwise, returns `false`.
 
 ```
-friend constexpr bool operator!=( result const & r1, result const & r2 );
+friend constexpr bool operator!=( result const& r1, result const& r2 );
 ```
 [none]
 * {blank}
@@ -2004,7 +2003,7 @@ Returns: ::
 ```
 template<class Ch, class Tr, class T, class E>
   std::basic_ostream<Ch, Tr>&
-    operator<<( std::basic_ostream<Ch, Tr>& os, result<T, E> const & r );
+    operator<<( std::basic_ostream<Ch, Tr>& os, result<T, E> const& r );
 ```
 [none]
 * {blank}
@@ -2054,7 +2053,7 @@ public:
 
     // checked value access
 
-    constexpr void value( boost::source_location const & loc =
+    constexpr void value( boost::source_location const& loc =
       BOOST_CURRENT_LOCATION ) const;
 
     constexpr void* operator->();
@@ -2073,10 +2072,10 @@ public:
 
     // unchecked error access
 
-    constexpr E& unsafe_error() & ;
-    constexpr E const& unsafe_error() const& ;
-    constexpr E&& unsafe_error() && ;
-    constexpr E const&& unsafe_error() const&& ;
+    constexpr E& unsafe_error() &;
+    constexpr E const& unsafe_error() const&;
+    constexpr E&& unsafe_error() &&;
+    constexpr E const&& unsafe_error() const&&;
 
     // emplace
 
@@ -2090,19 +2089,19 @@ public:
     // swap
 
     constexpr void swap( result& r );
-    friend constexpr void swap( result & r1, result & r2 );
+    friend constexpr void swap( result& r1, result& r2 );
 
     // equality
 
-    friend constexpr bool operator==( result const & r1, result const & r2 );
-    friend constexpr bool operator!=( result const & r1, result const & r2 );
+    friend constexpr bool operator==( result const& r1, result const& r2 );
+    friend constexpr bool operator!=( result const& r1, result const& r2 );
 };
 
 // stream insertion
 
 template<class Ch, class Tr, class E>
   std::basic_ostream<Ch, Tr>&
-    operator<<( std::basic_ostream<Ch, Tr>& os, result<void, E> const & r );
+    operator<<( std::basic_ostream<Ch, Tr>& os, result<void, E> const& r );
 
 } // namespace system
 } // namespace boost
@@ -2200,7 +2199,7 @@ Returns: ::
 
 ```
 constexpr void value(
-  boost::source_location const & loc = BOOST_CURRENT_LOCATION ) const;
+  boost::source_location const& loc = BOOST_CURRENT_LOCATION ) const;
 ```
 [none]
 * {blank}
@@ -2304,7 +2303,7 @@ Effects: ::
   Exchanges the contents of `*this` and `r`.
 
 ```
-friend constexpr void swap( result & r1, result & r2 );
+friend constexpr void swap( result& r1, result& r2 );
 ```
 [none]
 * {blank}
@@ -2315,7 +2314,7 @@ Effects: ::
 #### Equality
 
 ```
-friend constexpr bool operator==( result const & r1, result const & r2 );
+friend constexpr bool operator==( result const& r1, result const& r2 );
 ```
 [none]
 * {blank}
@@ -2326,7 +2325,7 @@ Effects: ::
   - Otherwise, returns `false`.
 
 ```
-friend constexpr bool operator!=( result const & r1, result const & r2 );
+friend constexpr bool operator!=( result const& r1, result const& r2 );
 ```
 [none]
 * {blank}
@@ -2339,7 +2338,7 @@ Returns: ::
 ```
 template<class Ch, class Tr, class E>
   std::basic_ostream<Ch, Tr>&
-    operator<<( std::basic_ostream<Ch, Tr>& os, result<void, E> const & r );
+    operator<<( std::basic_ostream<Ch, Tr>& os, result<void, E> const& r );
 ```
 [none]
 * {blank}
@@ -2391,7 +2390,7 @@ public:
 
     // checked value access
 
-    constexpr U& value( boost::source_location const & loc =
+    constexpr U& value( boost::source_location const& loc =
       BOOST_CURRENT_LOCATION ) const;
 
     constexpr U* operator->() const;
@@ -2408,10 +2407,10 @@ public:
 
     // unchecked error access
 
-    constexpr E& unsafe_error() & ;
-    constexpr E const& unsafe_error() const& ;
-    constexpr E&& unsafe_error() && ;
-    constexpr E const&& unsafe_error() const&& ;
+    constexpr E& unsafe_error() &;
+    constexpr E const& unsafe_error() const&;
+    constexpr E&& unsafe_error() &&;
+    constexpr E const&& unsafe_error() const&&;
 
     // emplace
 
@@ -2426,12 +2425,12 @@ public:
     // swap
 
     constexpr void swap( result& r );
-    friend constexpr void swap( result & r1, result & r2 );
+    friend constexpr void swap( result& r1, result& r2 );
 
     // equality
 
-    friend constexpr bool operator==( result const & r1, result const & r2 );
-    friend constexpr bool operator!=( result const & r1, result const & r2 );
+    friend constexpr bool operator==( result const& r1, result const& r2 );
+    friend constexpr bool operator!=( result const& r1, result const& r2 );
 };
 
 } // namespace system
@@ -2535,7 +2534,7 @@ Returns: ::
 
 ```
 constexpr U& value(
-  boost::source_location const & loc = BOOST_CURRENT_LOCATION ) const;
+  boost::source_location const& loc = BOOST_CURRENT_LOCATION ) const;
 ```
 [none]
 * {blank}
@@ -2644,7 +2643,7 @@ Effects: ::
   Exchanges the contents of `*this` and `r`.
 
 ```
-friend constexpr void swap( result & r1, result & r2 );
+friend constexpr void swap( result& r1, result& r2 );
 ```
 [none]
 * {blank}
@@ -2655,7 +2654,7 @@ Effects: ::
 #### Equality
 
 ```
-friend constexpr bool operator==( result const & r1, result const & r2 );
+friend constexpr bool operator==( result const& r1, result const& r2 );
 ```
 [none]
 * {blank}
@@ -2666,7 +2665,7 @@ Effects: ::
   - Otherwise, returns `false`.
 
 ```
-friend constexpr bool operator!=( result const & r1, result const & r2 );
+friend constexpr bool operator!=( result const& r1, result const& r2 );
 ```
 [none]
 * {blank}
