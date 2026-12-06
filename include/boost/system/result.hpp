@@ -560,7 +560,7 @@ template<class Ch, class Tr, class T, class E> std::basic_ostream<Ch, Tr>& opera
     }
     else
     {
-        os << "error:" << r.error();
+        os << "error:" << r.unsafe_error();
     }
 
     return os;
@@ -824,7 +824,7 @@ template<class Ch, class Tr, class E> std::basic_ostream<Ch, Tr>& operator<<( st
     }
     else
     {
-        os << "error:" << r.error();
+        os << "error:" << r.unsafe_error();
     }
 
     return os;
@@ -1353,7 +1353,7 @@ result<U, E> operator&( result<T, E>& r, F&& f )
 {
     if( r.has_error() )
     {
-        return r.error();
+        return r.unsafe_error();
     }
     else
     {
@@ -1370,7 +1370,7 @@ result<U, E> operator&( result<T, E> const& r, F&& f )
 {
     if( r.has_error() )
     {
-        return r.error();
+        return r.unsafe_error();
     }
     else
     {
@@ -1387,7 +1387,7 @@ result<U, E> operator&( result<T, E>&& r, F&& f )
 {
     if( r.has_error() )
     {
-        return r.error();
+        return r.unsafe_error();
     }
     else
     {
@@ -1404,7 +1404,7 @@ result<U, E> operator&( result<T&, E>&& r, F&& f )
 {
     if( r.has_error() )
     {
-        return r.error();
+        return r.unsafe_error();
     }
     else
     {
@@ -1420,7 +1420,7 @@ result<U, E> operator&( result<T, E> const& r, F&& f )
 {
     if( r.has_error() )
     {
-        return r.error();
+        return r.unsafe_error();
     }
     else
     {
@@ -1437,7 +1437,7 @@ result<U, E> operator&( result<T, E>&& r, F&& f )
 {
     if( r.has_error() )
     {
-        return r.error();
+        return r.unsafe_error();
     }
     else
     {
@@ -1455,7 +1455,7 @@ result<U, E> operator&( result<void, E> const& r, F&& f )
 {
     if( r.has_error() )
     {
-        return r.error();
+        return r.unsafe_error();
     }
     else
     {
@@ -1471,7 +1471,7 @@ result<U, E> operator&( result<void, E> const& r, F&& f )
 {
     if( r.has_error() )
     {
-        return r.error();
+        return r.unsafe_error();
     }
     else
     {
@@ -1491,7 +1491,7 @@ U operator&( result<T, E>& r, F&& f )
 {
     if( r.has_error() )
     {
-        return r.error();
+        return r.unsafe_error();
     }
     else
     {
@@ -1508,7 +1508,7 @@ U operator&( result<T, E> const& r, F&& f )
 {
     if( r.has_error() )
     {
-        return r.error();
+        return r.unsafe_error();
     }
     else
     {
@@ -1525,7 +1525,7 @@ U operator&( result<T, E>&& r, F&& f )
 {
     if( r.has_error() )
     {
-        return r.error();
+        return r.unsafe_error();
     }
     else
     {
@@ -1542,7 +1542,7 @@ U operator&( result<void, E> const& r, F&& f )
 {
     if( r.has_error() )
     {
-        return r.error();
+        return r.unsafe_error();
     }
     else
     {
