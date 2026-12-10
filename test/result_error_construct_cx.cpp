@@ -30,6 +30,9 @@ int main()
         BOOST_STATIC_ASSERT( r.has_error() );
 
         BOOST_STATIC_ASSERT( r.error() == ec );
+
+        BOOST_STATIC_ASSERT( r.value_or( -1 ) == -1 );
+        BOOST_STATIC_ASSERT( r.error_or( {} ) == ec );
     }
 
     {
@@ -39,6 +42,9 @@ int main()
         BOOST_STATIC_ASSERT( r.has_error() );
 
         BOOST_STATIC_ASSERT( r.error() == error_code( EINVAL, generic_category() ) );
+
+        BOOST_STATIC_ASSERT( r.value_or( -1 ) == -1 );
+        BOOST_STATIC_ASSERT( r.error_or( {} ) == error_code( EINVAL, generic_category() ) );
     }
 
     {
@@ -50,6 +56,9 @@ int main()
         BOOST_STATIC_ASSERT( r.has_error() );
 
         BOOST_STATIC_ASSERT( r.error() == ec );
+
+        BOOST_STATIC_ASSERT( r.value_or( {} ) == error_code() );
+        BOOST_STATIC_ASSERT( r.error_or( {} ) == ec );
     }
 
     {
@@ -59,7 +68,12 @@ int main()
         BOOST_STATIC_ASSERT( r.has_error() );
 
         BOOST_STATIC_ASSERT( r.error() == error_code( EINVAL, generic_category() ) );
+
+        BOOST_STATIC_ASSERT( r.value_or( {} ) == error_code() );
+        BOOST_STATIC_ASSERT( r.error_or( {} ) == error_code( EINVAL, generic_category() ) );
     }
+
+    //
 
     {
         constexpr auto ec = make_error_code( errc::invalid_argument );
@@ -70,6 +84,8 @@ int main()
         BOOST_STATIC_ASSERT( r.has_error() );
 
         BOOST_STATIC_ASSERT( r.error() == ec );
+
+        BOOST_STATIC_ASSERT( r.error_or( {} ) == error_code( EINVAL, generic_category() ) );
     }
 
     {
@@ -81,6 +97,8 @@ int main()
         BOOST_STATIC_ASSERT( r.has_error() );
 
         BOOST_STATIC_ASSERT( r.error() == ec );
+
+        BOOST_STATIC_ASSERT( r.error_or( {} ) == error_code( EINVAL, generic_category() ) );
     }
 
     {
@@ -90,6 +108,36 @@ int main()
         BOOST_STATIC_ASSERT( r.has_error() );
 
         BOOST_STATIC_ASSERT( r.error() == error_code( EINVAL, generic_category() ) );
+
+        BOOST_STATIC_ASSERT( r.error_or( {} ) == error_code( EINVAL, generic_category() ) );
+    }
+
+    //
+
+    {
+        constexpr auto ec = make_error_code( errc::invalid_argument );
+
+        constexpr result<int&> r( ec );
+
+        BOOST_STATIC_ASSERT( !r.has_value() );
+        BOOST_STATIC_ASSERT( r.has_error() );
+
+        BOOST_STATIC_ASSERT( r.error() == ec );
+
+        BOOST_STATIC_ASSERT( r.value_or( -1 ) == -1 );
+        BOOST_STATIC_ASSERT( r.error_or( {} ) == ec );
+    }
+
+    {
+        constexpr result<int&> r( EINVAL, generic_category() );
+
+        BOOST_STATIC_ASSERT( !r.has_value() );
+        BOOST_STATIC_ASSERT( r.has_error() );
+
+        BOOST_STATIC_ASSERT( r.error() == error_code( EINVAL, generic_category() ) );
+
+        BOOST_STATIC_ASSERT( r.value_or( -1 ) == -1 );
+        BOOST_STATIC_ASSERT( r.error_or( {} ) == error_code( EINVAL, generic_category() ) );
     }
 }
 
