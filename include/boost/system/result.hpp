@@ -397,6 +397,36 @@ public:
         return std::move( *variant2::get_if<0>( &v_ ) );
     }
 
+    // value_or
+
+    template<class U = typename std::remove_cv<T>::type>
+    typename std::remove_cv<T>::type
+    value_or( U&& u ) const&
+    {
+        if( has_value() )
+        {
+            return unsafe_value();
+        }
+        else
+        {
+            return std::forward<U>( u );
+        }
+    }
+
+    template<class U = typename std::remove_cv<T>::type>
+    typename std::remove_cv<T>::type
+    value_or( U&& u ) &&
+    {
+        if( has_value() )
+        {
+            return std::move( unsafe_value() );
+        }
+        else
+        {
+            return std::forward<U>( u );
+        }
+    }
+
     // error access
 
     constexpr E error() const &
@@ -962,6 +992,22 @@ public:
     {
         BOOST_ASSERT( has_value() );
         return *( has_value()? variant2::unsafe_get<0>( v_ ): 0 );
+    }
+
+    // value_or
+
+    template<class V = typename std::remove_cv<U>::type>
+    typename std::remove_cv<U>::type
+    value_or( V&& v ) const
+    {
+        if( has_value() )
+        {
+            return unsafe_value();
+        }
+        else
+        {
+            return std::forward<V>( v );
+        }
     }
 
     // error access

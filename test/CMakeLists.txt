@@ -205,3 +205,5 @@ boost_test(TYPE run SOURCES result_unsafe_error_access.cpp)
 boost_test(TYPE run SOURCES result_unsafe_error_access2.cpp)
 
 boost_test(TYPE run SOURCES result_emplace_error.cpp)
+
+boost_test(TYPE run SOURCES result_value_or.cpp)
