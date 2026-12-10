@@ -133,7 +133,16 @@ int main()
     {
         auto ec = Y();
 
+#if defined(BOOST_GCC) && (BOOST_GCC >= 130000 && BOOST_GCC < 150000) && defined(__SANITIZE_ADDRESS__)
+# pragma GCC diagnostic push
+# pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
+#endif
+
         BOOST_TEST_EQ( (result<X, Y>( ec ).value_or( {-1} ).v_), -1 );
+
+#if defined(BOOST_GCC) && (BOOST_GCC >= 130000 && BOOST_GCC < 150000) && defined(__SANITIZE_ADDRESS__)
+# pragma GCC diagnostic pop
+#endif
     }
 
     //
