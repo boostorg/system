@@ -1684,6 +1684,11 @@ public:
     constexpr T&& unsafe_value() &&;
     constexpr T const&& unsafe_value() const&&;
 
+    // value_or
+
+    template<class U> constexpr T value_or( U&& u ) const&;
+    template<class U> constexpr T value_or( U&& u ) &&;
+
     // error access
 
     constexpr E error() const &;
@@ -1695,6 +1700,11 @@ public:
     constexpr E const& unsafe_error() const&;
     constexpr E&& unsafe_error() &&;
     constexpr E const&& unsafe_error() const&&;
+
+    // error_or
+
+    template<class G> constexpr E error_or( G&& g ) const&;
+    template<class G> constexpr E error_or( G&& g ) &&;
 
     // emplace
 
@@ -1901,6 +1911,18 @@ Requires: :: `*this` holds a value.
 Returns: ::
   A reference to the held value.
 
+#### value_or
+
+```
+template<class U> constexpr T value_or( U&& u ) const&;
+template<class U> constexpr T value_or( U&& u ) &&;
+```
+[none]
+* {blank}
++
+Returns: ::
+  If `*this` holds a value, returns it. Otherwise, returns `std::forward<U>(u)`.
+
 #### Error Access
 
 ```
@@ -1927,6 +1949,18 @@ constexpr E const&& unsafe_error() const &&;
 Requires: :: `*this` holds an error.
 Returns: ::
   A reference to the held error.
+
+#### error_or
+
+```
+template<class G> constexpr E error_or( G&& g ) const&;
+template<class G> constexpr E error_or( G&& g ) &&;
+```
+[none]
+* {blank}
++
+Returns: ::
+  If `*this` holds an error, returns it. Otherwise, returns `std::forward<G>(g)`.
 
 #### emplace
 
@@ -2076,6 +2110,11 @@ public:
     constexpr E const& unsafe_error() const&;
     constexpr E&& unsafe_error() &&;
     constexpr E const&& unsafe_error() const&&;
+
+    // error_or
+
+    template<class G> constexpr E error_or( G&& g ) const&;
+    template<class G> constexpr E error_or( G&& g ) &&;
 
     // emplace
 
@@ -2266,6 +2305,18 @@ Requires: :: `*this` holds an error.
 Returns: ::
   A reference to the held error.
 
+#### error_or
+
+```
+template<class G> constexpr E error_or( G&& g ) const&;
+template<class G> constexpr E error_or( G&& g ) &&;
+```
+[none]
+* {blank}
++
+Returns: ::
+  If `*this` holds an error, returns it. Otherwise, returns `std::forward<G>(g)`.
+
 #### emplace
 
 ```
@@ -2400,6 +2451,10 @@ public:
 
     constexpr U& unsafe_value() const;
 
+    // value_or
+
+    template<class V> constexpr U value_or( V&& v ) const;
+
     // error access
 
     constexpr E error() const &;
@@ -2411,6 +2466,11 @@ public:
     constexpr E const& unsafe_error() const&;
     constexpr E&& unsafe_error() &&;
     constexpr E const&& unsafe_error() const&&;
+
+    // error_or
+
+    template<class G> constexpr E error_or( G&& g ) const&;
+    template<class G> constexpr E error_or( G&& g ) &&;
 
     // emplace
 
@@ -2574,6 +2634,17 @@ Requires: :: `*this` holds a reference.
 Returns: ::
   The held reference.
 
+#### value_or
+
+```
+template<class V> constexpr U value_or( V&& v ) const;
+```
+[none]
+* {blank}
++
+Returns: ::
+  If `*this` holds a reference, returns it. Otherwise, returns `std::forward<V>(v)`.
+
 #### Error Access
 
 ```
@@ -2600,6 +2671,18 @@ constexpr E const&& unsafe_error() const &&;
 Requires: :: `*this` holds an error.
 Returns: ::
   A reference to the held error.
+
+#### error_or
+
+```
+template<class G> constexpr E error_or( G&& g ) const&;
+template<class G> constexpr E error_or( G&& g ) &&;
+```
+[none]
+* {blank}
++
+Returns: ::
+  If `*this` holds an error, returns it. Otherwise, returns `std::forward<G>(g)`.
 
 #### emplace
 

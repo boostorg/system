@@ -12,6 +12,7 @@ https://www.boost.org/LICENSE_1_0.txt
 
 * Add `result<...>::unsafe_error`.
 * Add `result<...>::emplace_error`.
+* Add `result<...>::value_or`, `result<...>::error_or`.
 
 ## Changes in Boost 1.93
 
