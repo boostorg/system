@@ -3,6 +3,8 @@
 // https://www.boost.org/LICENSE_1_0.txt
 
 #include <boost/system/result.hpp>
+#include <boost/config.hpp>
+#include <boost/config/workaround.hpp>
 #include <boost/config/pragma_message.hpp>
 #include <boost/static_assert.hpp>
 
@@ -51,6 +53,8 @@ int main()
         BOOST_STATIC_ASSERT( r.error_or( {} ) == error_code() );
     }
 
+#if !BOOST_WORKAROUND(BOOST_MSVC, < 1960)
+
     {
         static int x = 1;
         constexpr result<int&> r( x );
@@ -80,6 +84,8 @@ int main()
         BOOST_STATIC_ASSERT( r.value_or( -1 ) == 1 );
         BOOST_STATIC_ASSERT( r.error_or( {} ) == error_code() );
     }
+
+#endif
 }
 
 #endif
