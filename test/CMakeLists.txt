@@ -200,3 +200,8 @@ boost_test(TYPE run SOURCES unwrap_and_invoke3.cpp)
 
 boost_test(TYPE run SOURCES std_format_test.cpp)
 boost_test(TYPE compile SOURCES std_formattable_test.cpp)
+
+boost_test(TYPE run SOURCES result_unsafe_error_access.cpp)
+boost_test(TYPE run SOURCES result_unsafe_error_access2.cpp)
+
+boost_test(TYPE run SOURCES result_emplace_error.cpp)
