@@ -400,8 +400,9 @@ public:
     // value_or
 
     template<class U = typename std::remove_cv<T>::type>
-    typename std::remove_cv<T>::type
-    value_or( U&& u ) const&
+        BOOST_CXX14_CONSTEXPR
+        typename std::remove_cv<T>::type
+        value_or( U&& u ) const&
     {
         if( has_value() )
         {
@@ -414,8 +415,9 @@ public:
     }
 
     template<class U = typename std::remove_cv<T>::type>
-    typename std::remove_cv<T>::type
-    value_or( U&& u ) &&
+        BOOST_CXX14_CONSTEXPR
+        typename std::remove_cv<T>::type
+        value_or( U&& u ) &&
     {
         if( has_value() )
         {
@@ -490,8 +492,9 @@ public:
     // error_or
 
     template<class G = typename std::remove_cv<E>::type>
-    typename std::remove_cv<E>::type
-    error_or( G&& g ) const&
+        BOOST_CXX14_CONSTEXPR
+        typename std::remove_cv<E>::type
+        error_or( G&& g ) const&
     {
         if( has_error() )
         {
@@ -504,8 +507,9 @@ public:
     }
 
     template<class G = typename std::remove_cv<E>::type>
-    typename std::remove_cv<E>::type
-    error_or( G&& g ) &&
+        BOOST_CXX14_CONSTEXPR
+        typename std::remove_cv<E>::type
+        error_or( G&& g ) &&
     {
         if( has_error() )
         {
@@ -793,8 +797,9 @@ public:
     // error_or
 
     template<class G = typename std::remove_cv<E>::type>
-    typename std::remove_cv<E>::type
-    error_or( G&& g ) const&
+        BOOST_CXX14_CONSTEXPR
+        typename std::remove_cv<E>::type
+        error_or( G&& g ) const&
     {
         if( has_error() )
         {
@@ -807,8 +812,9 @@ public:
     }
 
     template<class G = typename std::remove_cv<E>::type>
-    typename std::remove_cv<E>::type
-    error_or( G&& g ) &&
+        BOOST_CXX14_CONSTEXPR
+        typename std::remove_cv<E>::type
+        error_or( G&& g ) &&
     {
         if( has_error() )
         {
@@ -1057,8 +1063,9 @@ public:
     // value_or
 
     template<class V = typename std::remove_cv<U>::type>
-    typename std::remove_cv<U>::type
-    value_or( V&& v ) const
+        BOOST_CXX14_CONSTEXPR
+        typename std::remove_cv<U>::type
+        value_or( V&& v ) const
     {
         if( has_value() )
         {
@@ -1133,8 +1140,9 @@ public:
     // error_or
 
     template<class G = typename std::remove_cv<E>::type>
-    typename std::remove_cv<E>::type
-    error_or( G&& g ) const&
+        BOOST_CXX14_CONSTEXPR
+        typename std::remove_cv<E>::type
+        error_or( G&& g ) const&
     {
         if( has_error() )
         {
@@ -1147,8 +1155,9 @@ public:
     }
 
     template<class G = typename std::remove_cv<E>::type>
-    typename std::remove_cv<E>::type
-    error_or( G&& g ) &&
+        BOOST_CXX14_CONSTEXPR
+        typename std::remove_cv<E>::type
+        error_or( G&& g ) &&
     {
         if( has_error() )
         {
