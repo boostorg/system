@@ -24,6 +24,9 @@ int main()
 
         BOOST_STATIC_ASSERT( r.value() == 0 );
         BOOST_STATIC_ASSERT( *r == 0 );
+
+        BOOST_STATIC_ASSERT( r.value_or( -1 ) == 0 );
+        BOOST_STATIC_ASSERT( r.error_or( {} ) == error_code() );
     }
 
     {
@@ -34,6 +37,9 @@ int main()
 
         BOOST_STATIC_ASSERT( r.value() == 1 );
         BOOST_STATIC_ASSERT( *r == 1 );
+
+        BOOST_STATIC_ASSERT( r.value_or( -1 ) == 1 );
+        BOOST_STATIC_ASSERT( r.error_or( {} ) == error_code() );
     }
 
     {
@@ -41,6 +47,38 @@ int main()
 
         BOOST_STATIC_ASSERT( r.has_value() );
         BOOST_STATIC_ASSERT( !r.has_error() );
+
+        BOOST_STATIC_ASSERT( r.error_or( {} ) == error_code() );
+    }
+
+    {
+        static int x = 1;
+        constexpr result<int&> r( x );
+
+        BOOST_STATIC_ASSERT( r.has_value() );
+        BOOST_STATIC_ASSERT( !r.has_error() );
+
+        BOOST_STATIC_ASSERT( &r.value() == &x );
+        BOOST_STATIC_ASSERT( &*r == &x );
+
+        BOOST_STATIC_ASSERT( r.error_or( {} ) == error_code() );
+    }
+
+    {
+        static constexpr int x = 1;
+        constexpr result<int const&> r( x );
+
+        BOOST_STATIC_ASSERT( r.has_value() );
+        BOOST_STATIC_ASSERT( !r.has_error() );
+
+        BOOST_STATIC_ASSERT( &r.value() == &x );
+        BOOST_STATIC_ASSERT( &*r == &x );
+
+        BOOST_STATIC_ASSERT( r.value() == 1 );
+        BOOST_STATIC_ASSERT( *r == 1 );
+
+        BOOST_STATIC_ASSERT( r.value_or( -1 ) == 1 );
+        BOOST_STATIC_ASSERT( r.error_or( {} ) == error_code() );
     }
 }
 
