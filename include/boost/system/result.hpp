@@ -487,6 +487,36 @@ public:
         return std::move( *variant2::get_if<1>( &v_ ) );
     }
 
+    // error_or
+
+    template<class G = typename std::remove_cv<E>::type>
+    typename std::remove_cv<E>::type
+    error_or( G&& g ) const&
+    {
+        if( has_error() )
+        {
+            return unsafe_error();
+        }
+        else
+        {
+            return std::forward<G>( g );
+        }
+    }
+
+    template<class G = typename std::remove_cv<E>::type>
+    typename std::remove_cv<E>::type
+    error_or( G&& g ) &&
+    {
+        if( has_error() )
+        {
+            return std::move( unsafe_error() );
+        }
+        else
+        {
+            return std::forward<G>( g );
+        }
+    }
+
     // emplace
 
     template<class... A>
@@ -758,6 +788,36 @@ public:
     {
         BOOST_ASSERT( has_error() );
         return std::move( *variant2::get_if<1>( &v_ ) );
+    }
+
+    // error_or
+
+    template<class G = typename std::remove_cv<E>::type>
+    typename std::remove_cv<E>::type
+    error_or( G&& g ) const&
+    {
+        if( has_error() )
+        {
+            return unsafe_error();
+        }
+        else
+        {
+            return std::forward<G>( g );
+        }
+    }
+
+    template<class G = typename std::remove_cv<E>::type>
+    typename std::remove_cv<E>::type
+    error_or( G&& g ) &&
+    {
+        if( has_error() )
+        {
+            return std::move( unsafe_error() );
+        }
+        else
+        {
+            return std::forward<G>( g );
+        }
     }
 
     // emplace
@@ -1068,6 +1128,36 @@ public:
     {
         BOOST_ASSERT( has_error() );
         return std::move( *variant2::get_if<1>( &v_ ) );
+    }
+
+    // error_or
+
+    template<class G = typename std::remove_cv<E>::type>
+    typename std::remove_cv<E>::type
+    error_or( G&& g ) const&
+    {
+        if( has_error() )
+        {
+            return unsafe_error();
+        }
+        else
+        {
+            return std::forward<G>( g );
+        }
+    }
+
+    template<class G = typename std::remove_cv<E>::type>
+    typename std::remove_cv<E>::type
+    error_or( G&& g ) &&
+    {
+        if( has_error() )
+        {
+            return std::move( unsafe_error() );
+        }
+        else
+        {
+            return std::forward<G>( g );
+        }
     }
 
     // emplace
