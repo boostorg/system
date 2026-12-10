@@ -16,6 +16,7 @@ target_link_libraries(boost_system
     Boost::assert
     Boost::compat
     Boost::config
+    Boost::mp11
     Boost::throw_exception
     Boost::variant2
     Boost::winapi
