@@ -132,8 +132,17 @@ int main()
     {
         auto ec = make_error_code( errc::invalid_argument );
 
+#if defined(BOOST_GCC) && (BOOST_GCC >= 130000 && BOOST_GCC < 150000) && defined(__SANITIZE_ADDRESS__)
+# pragma GCC diagnostic push
+# pragma GCC diagnostic ignored "-Wmaybe-uninitialized"
+#endif
+
         BOOST_TEST_EQ( result<void>().error_or( {} ), error_code() );
         BOOST_TEST_EQ( result<void>().error_or( ec ), ec );
+
+#if defined(BOOST_GCC) && (BOOST_GCC >= 130000 && BOOST_GCC < 150000) && defined(__SANITIZE_ADDRESS__)
+# pragma GCC diagnostic pop
+#endif
     }
 
     {
