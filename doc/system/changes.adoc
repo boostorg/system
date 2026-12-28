@@ -13,6 +13,8 @@ https://www.boost.org/LICENSE_1_0.txt
 * Add `result<...>::unsafe_error`.
 * Add `result<...>::emplace_error`.
 * Add `result<...>::value_or`, `result<...>::error_or`.
+* **Breaking:** `result<...>::error()` now returns a reference to the stored error, and throws `invalid_error_access` if there is none.
+  The old functionality can be obtained by using `error_or({})`.
 
 ## Changes in Boost 1.93
 

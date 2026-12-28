@@ -1480,6 +1480,15 @@ This header defines the class template `result<T, E>`.
 namespace boost {
 namespace system {
 
+// invalid_error_access
+
+class invalid_error_access: public std::exception
+{
+public:
+
+    char const* what() const noexcept;
+};
+
 // throw_exception_from_error
 
 BOOST_NORETURN inline void throw_exception_from_error( error_code const& e,
@@ -1545,6 +1554,19 @@ template<class T, class E, class F, class R = ...>
 } // namespace system
 } // namespace boost
 ```
+
+### invalid_error_access
+
+Exceptions of type `invalid_error_access` are thrown from the `error()` accessors when the `result` doesn't hold an error.
+
+```
+char const* invalid_error_access::what() const noexcept;
+```
+[none]
+* {blank}
++
+Returns: ::
+  `"invalid_error_access"`.
 
 ### throw_exception_from_error
 
@@ -1689,10 +1711,19 @@ public:
     template<class U> constexpr T value_or( U&& u ) const&;
     template<class U> constexpr T value_or( U&& u ) &&;
 
-    // error access
+    // checked error access
 
-    constexpr E error() const &;
-    constexpr E error() &&;
+    constexpr E& error( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) &;
+
+    constexpr E const& error( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) const&;
+
+    constexpr E&& error( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) &&;
+
+    constexpr E const&& error( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) const&&;
 
     // unchecked error access
 
@@ -1923,17 +1954,27 @@ template<class U> constexpr T value_or( U&& u ) &&;
 Returns: ::
   If `*this` holds a value, returns it. Otherwise, returns `std::forward<U>(u)`.
 
-#### Error Access
+#### Checked Error Access
 
 ```
-constexpr E error() const &;
-constexpr E error() &&;
+constexpr E& error( boost::source_location const& loc =
+  BOOST_CURRENT_LOCATION ) &;
+
+constexpr E const& error( boost::source_location const& loc =
+  BOOST_CURRENT_LOCATION ) const&;
+
+constexpr E&& error( boost::source_location const& loc =
+  BOOST_CURRENT_LOCATION ) &&;
+
+constexpr E const&& error( boost::source_location const& loc =
+  BOOST_CURRENT_LOCATION ) const&&;
 ```
 [none]
 * {blank}
 +
 Effects: ::
-  If `*this` holds an error, returns it. Otherwise, returns `E()`.
+  If `*this` holds an error, returns a reference to it. Otherwise,
+  calls `boost::throw_with_location( invalid_error_access(), loc )`.
 
 #### Unchecked Error Access
 
@@ -2099,10 +2140,19 @@ public:
 
     constexpr void unsafe_value() const;
 
-    // error access
+    // checked error access
 
-    constexpr E error() const &;
-    constexpr E error() &&;
+    constexpr E& error( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) &;
+
+    constexpr E const& error( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) const&;
+
+    constexpr E&& error( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) &&;
+
+    constexpr E const&& error( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) const&&;
 
     // unchecked error access
 
@@ -2278,17 +2328,27 @@ Requires: :: `*this` holds a value.
 Effects: ::
   none.
 
-#### Error Access
+#### Checked Error Access
 
 ```
-constexpr E error() const &;
-constexpr E error() &&;
+constexpr E& error( boost::source_location const& loc =
+  BOOST_CURRENT_LOCATION ) &;
+
+constexpr E const& error( boost::source_location const& loc =
+  BOOST_CURRENT_LOCATION ) const&;
+
+constexpr E&& error( boost::source_location const& loc =
+  BOOST_CURRENT_LOCATION ) &&;
+
+constexpr E const&& error( boost::source_location const& loc =
+  BOOST_CURRENT_LOCATION ) const&&;
 ```
 [none]
 * {blank}
 +
 Effects: ::
-  If `*this` holds an error, returns it. Otherwise, returns `E()`.
+  If `*this` holds an error, returns a reference to it. Otherwise,
+  calls `boost::throw_with_location( invalid_error_access(), loc )`.
 
 #### Unchecked Error Access
 
@@ -2455,10 +2515,19 @@ public:
 
     template<class V> constexpr U value_or( V&& v ) const;
 
-    // error access
+    // checked error access
 
-    constexpr E error() const &;
-    constexpr E error() &&;
+    constexpr E& error( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) &;
+
+    constexpr E const& error( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) const&;
+
+    constexpr E&& error( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) &&;
+
+    constexpr E const&& error( boost::source_location const& loc =
+      BOOST_CURRENT_LOCATION ) const&&;
 
     // unchecked error access
 
@@ -2645,17 +2714,27 @@ template<class V> constexpr U value_or( V&& v ) const;
 Returns: ::
   If `*this` holds a reference, returns it. Otherwise, returns `std::forward<V>(v)`.
 
-#### Error Access
+#### Checked Error Access
 
 ```
-constexpr E error() const &;
-constexpr E error() &&;
+constexpr E& error( boost::source_location const& loc =
+  BOOST_CURRENT_LOCATION ) &;
+
+constexpr E const& error( boost::source_location const& loc =
+  BOOST_CURRENT_LOCATION ) const&;
+
+constexpr E&& error( boost::source_location const& loc =
+  BOOST_CURRENT_LOCATION ) &&;
+
+constexpr E const&& error( boost::source_location const& loc =
+  BOOST_CURRENT_LOCATION ) const&&;
 ```
 [none]
 * {blank}
 +
 Effects: ::
-  If `*this` holds an error, returns it. Otherwise, returns `E()`.
+  If `*this` holds an error, returns a reference to it. Otherwise,
+  calls `boost::throw_with_location( invalid_error_access(), loc )`.
 
 #### Unchecked Error Access
 
