@@ -40,6 +40,8 @@ int X::instances = 0;
 
 int main()
 {
+    boost::core::lwt_init();
+
     {
         result<int> r( 5 );
         result<long> r2 = r;

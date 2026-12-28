@@ -27,7 +27,7 @@ int main()
         BOOST_TEST( r.has_value() );
         BOOST_TEST( !r.has_error() );
 
-        BOOST_TEST_EQ( r.error(), error_code() );
+        BOOST_TEST_THROWS( r.error(), invalid_error_access );
     }
 
     {
@@ -36,14 +36,14 @@ int main()
         BOOST_TEST( r.has_value() );
         BOOST_TEST( !r.has_error() );
 
-        BOOST_TEST_EQ( r.error(), error_code() );
+        BOOST_TEST_THROWS( r.error(), invalid_error_access );
     }
 
     {
         BOOST_TEST( result<int>().has_value() );
         BOOST_TEST( !result<int>().has_error() );
 
-        BOOST_TEST_EQ( result<int>().error(), error_code() );
+        BOOST_TEST_THROWS( result<int>().error(), invalid_error_access );
     }
 
     {
@@ -52,7 +52,7 @@ int main()
         BOOST_TEST( r.has_value() );
         BOOST_TEST( !r.has_error() );
 
-        BOOST_TEST_EQ( r.error(), error_code() );
+        BOOST_TEST_THROWS( r.error(), invalid_error_access );
     }
 
     {
@@ -61,14 +61,14 @@ int main()
         BOOST_TEST( r.has_value() );
         BOOST_TEST( !r.has_error() );
 
-        BOOST_TEST_EQ( r.error(), error_code() );
+        BOOST_TEST_THROWS( r.error(), invalid_error_access );
     }
 
     {
         BOOST_TEST( result<int>( 1 ).has_value() );
         BOOST_TEST( !result<int>( 1 ).has_error() );
 
-        BOOST_TEST_EQ( result<int>( 1 ).error(), error_code() );
+        BOOST_TEST_THROWS( result<int>( 1 ).error(), invalid_error_access );
     }
 
     {
@@ -133,7 +133,7 @@ int main()
         BOOST_TEST( r.has_value() );
         BOOST_TEST( !r.has_error() );
 
-        BOOST_TEST_EQ( r.error().v_, 0 );
+        BOOST_TEST_THROWS( r.error(), invalid_error_access );
     }
 
     {
@@ -142,14 +142,14 @@ int main()
         BOOST_TEST( r.has_value() );
         BOOST_TEST( !r.has_error() );
 
-        BOOST_TEST_EQ( r.error().v_, 0 );
+        BOOST_TEST_THROWS( r.error(), invalid_error_access );
     }
 
     {
         BOOST_TEST(( result<std::string, X>( "s" ).has_value() ));
         BOOST_TEST(( !result<std::string, X>( "s" ).has_error() ));
 
-        BOOST_TEST_EQ( (result<std::string, X>( "s" ).error().v_), 0 );
+        BOOST_TEST_THROWS( (result<std::string, X>( "s" ).error()), invalid_error_access );
     }
 
     //
@@ -160,7 +160,7 @@ int main()
         BOOST_TEST( r.has_value() );
         BOOST_TEST( !r.has_error() );
 
-        BOOST_TEST_EQ( r.error(), error_code() );
+        BOOST_TEST_THROWS( r.error(), invalid_error_access );
     }
 
     {
@@ -169,14 +169,14 @@ int main()
         BOOST_TEST( r.has_value() );
         BOOST_TEST( !r.has_error() );
 
-        BOOST_TEST_EQ( r.error(), error_code() );
+        BOOST_TEST_THROWS( r.error(), invalid_error_access );
     }
 
     {
         BOOST_TEST( result<void>().has_value() );
         BOOST_TEST( !result<void>().has_error() );
 
-        BOOST_TEST_EQ( result<void>().error(), error_code() );
+        BOOST_TEST_THROWS( result<void>().error(), invalid_error_access );
     }
 
     {
@@ -220,7 +220,7 @@ int main()
         BOOST_TEST( r.has_value() );
         BOOST_TEST( !r.has_error() );
 
-        BOOST_TEST_EQ( r.error(), error_code() );
+        BOOST_TEST_THROWS( r.error(), invalid_error_access );
     }
 
     {
@@ -231,7 +231,7 @@ int main()
         BOOST_TEST( r.has_value() );
         BOOST_TEST( !r.has_error() );
 
-        BOOST_TEST_EQ( r.error(), error_code() );
+        BOOST_TEST_THROWS( r.error(), invalid_error_access );
     }
 
     {
@@ -240,7 +240,7 @@ int main()
         BOOST_TEST( result<int&>( x1 ).has_value() );
         BOOST_TEST( !result<int&>( x1 ).has_error() );
 
-        BOOST_TEST_EQ( result<int&>( x1 ).error(), error_code() );
+        BOOST_TEST_THROWS( result<int&>( x1 ).error(), invalid_error_access );
     }
 
     {

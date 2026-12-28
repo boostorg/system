@@ -45,14 +45,14 @@ int main()
         BOOST_TEST( r.has_value() );
         BOOST_TEST( !r.has_error() );
 
-        BOOST_TEST_EQ( std::move( r ).error().v_, 0 );
+        BOOST_TEST_THROWS( std::move( r ).error(), invalid_error_access );
     }
 
     {
         BOOST_TEST(( result<std::string, X>( "s" ).has_value() ));
         BOOST_TEST(( !result<std::string, X>( "s" ).has_error() ));
 
-        BOOST_TEST_EQ( (result<std::string, X>( "s" ).error().v_), 0 );
+        BOOST_TEST_THROWS( (result<std::string, X>( "s" ).error()), invalid_error_access );
     }
 
     //
@@ -79,14 +79,14 @@ int main()
         BOOST_TEST( r.has_value() );
         BOOST_TEST( !r.has_error() );
 
-        BOOST_TEST_EQ( std::move( r ).error().v_, 0 );
+        BOOST_TEST_THROWS( std::move( r ).error(), invalid_error_access );
     }
 
     {
         BOOST_TEST(( result<void, X>().has_value() ));
         BOOST_TEST(( !result<void, X>().has_error() ));
 
-        BOOST_TEST_EQ( (result<void, X>().error().v_), 0 );
+        BOOST_TEST_THROWS( (result<void, X>().error()), invalid_error_access );
     }
 
     //
@@ -115,7 +115,7 @@ int main()
         BOOST_TEST( r.has_value() );
         BOOST_TEST( !r.has_error() );
 
-        BOOST_TEST_EQ( std::move( r ).error().v_, 0 );
+        BOOST_TEST_THROWS( std::move( r ).error(), invalid_error_access );
     }
 
     {
@@ -124,7 +124,7 @@ int main()
         BOOST_TEST(( result<double&, X>( x ).has_value() ));
         BOOST_TEST(( !result<double&, X>( x ).has_error() ));
 
-        BOOST_TEST_EQ( (result<double&, X>( x ).error().v_), 0 );
+        BOOST_TEST_THROWS( (result<double&, X>( x ).error()), invalid_error_access );
     }
 
     //

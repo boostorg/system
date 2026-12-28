@@ -28,6 +28,18 @@ namespace boost
 namespace system
 {
 
+// invalid_error_access
+
+class invalid_error_access: public std::exception
+{
+public:
+
+    char const* what() const noexcept
+    {
+        return "invalid_error_access";
+    }
+};
+
 // throw_exception_from_error
 
 #if defined(__GNUC__) && __GNUC__ >= 7 && __GNUC__ <= 8
@@ -98,7 +110,8 @@ template<class T, class E = error_code> class result
 {
 private:
 
-    variant2::variant<T, E> v_;
+    using variant_type = variant2::variant<T, E>;
+    variant_type v_;
 
 public:
 
@@ -201,12 +214,8 @@ public:
             std::is_nothrow_constructible<E, E2>::value &&
             std::is_nothrow_default_constructible<E2>::value &&
             std::is_nothrow_copy_constructible<E2>::value )
-        : v_( in_place_error, r2.error() )
+        : v_( r2? variant_type( in_place_value, r2.unsafe_value() ): variant_type( in_place_error, r2.unsafe_error() ) )
     {
-        if( r2 )
-        {
-            v_.template emplace<0>( r2.unsafe_value() );
-        }
     }
 
     template<class T2, class E2, class En = typename std::enable_if<
@@ -220,12 +229,8 @@ public:
             std::is_nothrow_constructible<E, E2>::value &&
             std::is_nothrow_default_constructible<E2>::value &&
             std::is_nothrow_copy_constructible<E2>::value )
-        : v_( in_place_error, r2.error() )
+        : v_( r2? variant_type( in_place_value, std::move( r2 ).unsafe_value() ): variant_type( in_place_error, std::move( r2 ).unsafe_error() ) )
     {
-        if( r2 )
-        {
-            v_.template emplace<0>( std::move( r2 ).unsafe_value() );
-        }
     }
 
     // queries
@@ -429,18 +434,59 @@ public:
         }
     }
 
-    // error access
+    // checked error access
 
-    constexpr E error() const &
-        noexcept( std::is_nothrow_default_constructible<E>::value && std::is_nothrow_copy_constructible<E>::value )
+    BOOST_CXX14_CONSTEXPR E& error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) &
     {
-        return has_error()? variant2::unsafe_get<1>( v_ ): E();
+        if( has_error() )
+        {
+            return variant2::unsafe_get<1>( v_ );
+        }
+        else
+        {
+            boost::throw_with_location( invalid_error_access(), loc );
+        }
     }
 
-    BOOST_CXX14_CONSTEXPR E error() &&
-        noexcept( std::is_nothrow_default_constructible<E>::value && std::is_nothrow_move_constructible<E>::value )
+    BOOST_CXX14_CONSTEXPR E const& error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) const&
     {
-        return has_error()? std::move( variant2::unsafe_get<1>( v_ ) ): E();
+        if( has_error() )
+        {
+            return variant2::unsafe_get<1>( v_ );
+        }
+        else
+        {
+            boost::throw_with_location( invalid_error_access(), loc );
+        }
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<std::is_move_constructible<G>::value, E>::type
+        error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) &&
+    {
+        return std::move( error( loc ) );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<!std::is_move_constructible<G>::value, E&&>::type
+        error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) &&
+    {
+        return std::move( error( loc ) );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<std::is_move_constructible<G>::value, E>::type
+        error() const && = delete;
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<!std::is_move_constructible<G>::value, E const&&>::type
+        error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) const &&
+    {
+        return std::move( error( loc ) );
     }
 
     // unchecked error access
@@ -593,7 +639,8 @@ template<class E> class result<void, E>
 {
 private:
 
-    variant2::variant<variant2::monostate, E> v_;
+    using variant_type = variant2::variant<variant2::monostate, E>;
+    variant_type v_;
 
 public:
 
@@ -670,12 +717,8 @@ public:
             std::is_nothrow_constructible<E, E2>::value &&
             std::is_nothrow_default_constructible<E2>::value &&
             std::is_nothrow_copy_constructible<E2>::value )
-        : v_( in_place_error, r2.error() )
+        : v_( r2? variant_type( in_place_value ): variant_type( in_place_error, r2.unsafe_error() ) )
     {
-        if( r2 )
-        {
-            this->emplace();
-        }
     }
 
     // queries
@@ -734,18 +777,59 @@ public:
         BOOST_ASSERT( has_value() );
     }
 
-    // error access
+    // checked error access
 
-    constexpr E error() const &
-        noexcept( std::is_nothrow_default_constructible<E>::value && std::is_nothrow_copy_constructible<E>::value )
+    BOOST_CXX14_CONSTEXPR E& error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) &
     {
-        return has_error()? variant2::unsafe_get<1>( v_ ): E();
+        if( has_error() )
+        {
+            return variant2::unsafe_get<1>( v_ );
+        }
+        else
+        {
+            boost::throw_with_location( invalid_error_access(), loc );
+        }
     }
 
-    BOOST_CXX14_CONSTEXPR E error() &&
-        noexcept( std::is_nothrow_default_constructible<E>::value && std::is_nothrow_move_constructible<E>::value )
+    BOOST_CXX14_CONSTEXPR E const& error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) const&
     {
-        return has_error()? std::move( variant2::unsafe_get<1>( v_ ) ): E();
+        if( has_error() )
+        {
+            return variant2::unsafe_get<1>( v_ );
+        }
+        else
+        {
+            boost::throw_with_location( invalid_error_access(), loc );
+        }
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<std::is_move_constructible<G>::value, E>::type
+        error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) &&
+    {
+        return std::move( error( loc ) );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<!std::is_move_constructible<G>::value, E&&>::type
+        error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) &&
+    {
+        return std::move( error( loc ) );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<std::is_move_constructible<G>::value, E>::type
+        error() const && = delete;
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<!std::is_move_constructible<G>::value, E const&&>::type
+        error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) const &&
+    {
+        return std::move( error( loc ) );
     }
 
     // unchecked error access
@@ -907,7 +991,8 @@ template<class U, class E> class result<U&, E>
 {
 private:
 
-    variant2::variant<U*, E> v_;
+    using variant_type = variant2::variant<U*, E>;
+    variant_type v_;
 
 public:
 
@@ -1001,12 +1086,8 @@ public:
             std::is_nothrow_constructible<E, E2>::value &&
             std::is_nothrow_default_constructible<E2>::value &&
             std::is_nothrow_copy_constructible<E2>::value )
-        : v_( in_place_error, r2.error() )
+        : v_( r2? variant_type( in_place_value, &r2.unsafe_value() ): variant_type( in_place_error, r2.unsafe_error() ) )
     {
-        if( r2 )
-        {
-            this->emplace( r2.unsafe_value() );
-        }
     }
 
     // queries
@@ -1077,18 +1158,59 @@ public:
         }
     }
 
-    // error access
+    // checked error access
 
-    constexpr E error() const &
-        noexcept( std::is_nothrow_default_constructible<E>::value && std::is_nothrow_copy_constructible<E>::value )
+    BOOST_CXX14_CONSTEXPR E& error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) &
     {
-        return has_error()? variant2::unsafe_get<1>( v_ ): E();
+        if( has_error() )
+        {
+            return variant2::unsafe_get<1>( v_ );
+        }
+        else
+        {
+            boost::throw_with_location( invalid_error_access(), loc );
+        }
     }
 
-    BOOST_CXX14_CONSTEXPR E error() &&
-        noexcept( std::is_nothrow_default_constructible<E>::value && std::is_nothrow_move_constructible<E>::value )
+    BOOST_CXX14_CONSTEXPR E const& error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) const&
     {
-        return has_error()? std::move( variant2::unsafe_get<1>( v_ ) ): E();
+        if( has_error() )
+        {
+            return variant2::unsafe_get<1>( v_ );
+        }
+        else
+        {
+            boost::throw_with_location( invalid_error_access(), loc );
+        }
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<std::is_move_constructible<G>::value, E>::type
+        error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) &&
+    {
+        return std::move( error( loc ) );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<!std::is_move_constructible<G>::value, E&&>::type
+        error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) &&
+    {
+        return std::move( error( loc ) );
+    }
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<std::is_move_constructible<G>::value, E>::type
+        error() const && = delete;
+
+    template<class G = E>
+        BOOST_CXX14_CONSTEXPR
+        typename std::enable_if<!std::is_move_constructible<G>::value, E const&&>::type
+        error( boost::source_location const& loc = BOOST_CURRENT_LOCATION ) const &&
+    {
+        return std::move( error( loc ) );
     }
 
     // unchecked error access

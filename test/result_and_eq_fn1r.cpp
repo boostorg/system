@@ -92,6 +92,8 @@ result<void, E2> fv2()
 
 int main()
 {
+    boost::core::lwt_init();
+
     {
         result<int, E2> r( 1 );
 
