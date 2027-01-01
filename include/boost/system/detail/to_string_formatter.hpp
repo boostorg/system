@@ -36,6 +36,15 @@ public:
     {
         return fmt_.format( t.to_string(), ctx );
     }
+
+#if defined(__cpp_lib_format_ranges) && __cpp_lib_format_ranges >= 202207L
+
+    constexpr void set_debug_format()
+    {
+        fmt_.set_debug_format();
+    }
+
+#endif
 };
 
 } // namespace detail
