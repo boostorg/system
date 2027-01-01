@@ -8,6 +8,10 @@
 #include <boost/config.hpp>
 #include <boost/config/pragma_message.hpp>
 
+#if !defined(BOOST_NO_CXX20_HDR_FORMAT)
+# include <format>
+#endif
+
 #if defined(BOOST_NO_CXX20_HDR_FORMAT)
 
 BOOST_PRAGMA_MESSAGE( "Test skipped because BOOST_NO_CXX20_HDR_FORMAT is defined" )

@@ -11,13 +11,13 @@
 # include <format>
 #endif
 
-#if !( defined(__cpp_lib_format_ranges) && __cpp_lib_format_ranges >= 202207L )
+#if defined(BOOST_NO_CXX20_HDR_FORMAT)
+
+BOOST_PRAGMA_MESSAGE( "Test skipped because BOOST_NO_CXX20_HDR_FORMAT is defined" )
+
+#elif !( defined(__cpp_lib_format_ranges) && __cpp_lib_format_ranges >= 202207L )
 
 BOOST_PRAGMA_MESSAGE( "Test skipped, because __cpp_lib_format_ranges is not >= 202207L" )
-
-#elif defined(_LIBCPP_VERSION) && _LIBCPP_VERSION < 190000
-
-BOOST_PRAGMA_MESSAGE( "Test skipped, because _LIBCPP_VERSION < 190000" )
 
 #else
 
