@@ -137,6 +137,11 @@ boost_test(TYPE run SOURCES std_interop_test16.cpp)
 
 boost_test(TYPE run SOURCES failed_constexpr_test2.cpp)
 
+boost_test(TYPE run SOURCES std_format_test.cpp)
+boost_test(TYPE compile SOURCES std_formattable_test.cpp)
+
+boost_test(TYPE run SOURCES std_format_test2.cpp)
+
 # result
 
 boost_test(TYPE run SOURCES result_default_construct.cpp)
@@ -197,9 +202,6 @@ boost_test(TYPE run SOURCES unwrap_and_construct2.cpp)
 boost_test(TYPE run SOURCES detail_is_aggregate_test.cpp)
 
 boost_test(TYPE run SOURCES unwrap_and_invoke3.cpp)
-
-boost_test(TYPE run SOURCES std_format_test.cpp)
-boost_test(TYPE compile SOURCES std_formattable_test.cpp)
 
 boost_test(TYPE run SOURCES result_unsafe_error_access.cpp)
 boost_test(TYPE run SOURCES result_unsafe_error_access2.cpp)

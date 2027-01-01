@@ -170,6 +170,11 @@ run std_interop_test16.cpp ;
 
 run failed_constexpr_test2.cpp ;
 
+run std_format_test.cpp ;
+compile std_formattable_test.cpp ;
+
+run std_format_test2.cpp ;
+
 # result
 
 run result_default_construct.cpp ;
@@ -230,9 +235,6 @@ run unwrap_and_construct2.cpp ;
 run detail_is_aggregate_test.cpp ;
 
 run unwrap_and_invoke3.cpp ;
-
-run std_format_test.cpp ;
-compile std_formattable_test.cpp ;
 
 run result_unsafe_error_access.cpp ;
 run result_unsafe_error_access2.cpp ;
