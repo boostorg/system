@@ -20,6 +20,11 @@
 BOOST_PRAGMA_MESSAGE( "Test skipped, because __cpp_lib_format_ranges is not >= 202207L" )
 int main() {}
 
+#elif defined(_LIBCPP_VERSION) && _LIBCPP_VERSION < 190000
+
+BOOST_PRAGMA_MESSAGE( "Test skipped, because _LIBCPP_VERSION < 190000" )
+int main() {}
+
 #else
 
 namespace sys = boost::system;
